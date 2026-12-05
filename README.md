@@ -75,7 +75,7 @@ Este módulo requiere los siguientes recursos previamente creados:
 |------|-------------|------|------------|:--------:|
 | client | Client name | `string` | Lowercase, numbers, hyphens | yes |
 | project | Project name | `string` | Lowercase, numbers, hyphens | yes |
-| environment | Environment | `string` | dev, qa, uat, prod, sandbox | yes |
+| environment | Environment | `string` | dev, qa, uat, prod, pdn, sandbox, poc | yes |
 
 ### Variables de Configuración
 

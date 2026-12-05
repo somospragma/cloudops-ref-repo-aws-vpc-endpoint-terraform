@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-04
+
+### 🐛 Corregido
+- **Validación de `environment`**: ahora acepta `pdn` (ambiente productivo), igual que los módulos
+  hermanos `sg-terraform` y `waf-terraform` (`dev, qa, pdn, prod`)
+  - Valores aceptados en 1.0.1: `dev, qa, uat, prod, sandbox, poc`
+  - Valores aceptados desde 1.0.2: `dev, qa, uat, prod, pdn, sandbox, poc`
+
+### 📚 Documentación
+- **README**: la tabla de variables lista todos los valores válidos de `environment` (faltaba `poc`)
+
+### 🧪 Tests
+- Nuevo `tests/environment.tftest.hcl` (`terraform test` con `mock_provider`, sin AWS): acepta cada valor válido
+  (incluido `pdn`) y rechaza valores fuera de la lista y bordes (mayúsculas, espacios, sufijos, cadena vacía)
+
+### 🔄 Compatibilidad
+- Sin cambios en recursos, nombres, claves de `for_each`, variables ni outputs
+- Se relaja la validación: todo valor aceptado en 1.0.1 sigue aceptándose con el mismo plan
+
 ## [1.0.1] - 2024-12-29
 
 ### 📚 Documentación
