@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### ✨ Added
+- **Endpoint policy**: nuevo atributo opcional `policy = optional(string, null)` por endpoint en `vpc_endpoints`, pasado a `aws_vpc_endpoint.policy`. Permite restringir un endpoint (p. ej. Secrets Manager) a recursos específicos. Con el default `null` se mantiene la política por defecto de AWS (sin cambios para quien no lo use).
+  - `policy` es *computed* en el provider: volver a `null` NO restaura la política por defecto; hay que definir una policy explícita de acceso total.
+  - Validaciones: `policy` debe ser JSON válido (o `null`) y no se admite en endpoints `GatewayLoadBalancer`.
+
 ## [1.0.1] - 2024-12-29
 
 ### 📚 Documentación

@@ -45,6 +45,7 @@ variable "vpc_endpoints" {
     security_group_ids  = optional(list(string), [])
     subnet_ids          = optional(list(string), [])
     route_table_ids     = optional(list(string), [])
+    policy              = optional(string, null)
   }))
   description = <<-EOF
     Map of VPC Endpoints to create. Key is the endpoint identifier.

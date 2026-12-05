@@ -45,6 +45,7 @@ variable "vpc_endpoints" {
     security_group_ids  = optional(list(string), [])
     subnet_ids          = optional(list(string), [])
     route_table_ids     = optional(list(string), [])
+    policy              = optional(string, null)
   }))
   description = <<-EOF
     Map of VPC Endpoints to create. Key is the endpoint identifier.
@@ -56,6 +57,10 @@ variable "vpc_endpoints" {
     - security_group_ids: (list(string), optional) Security groups for Interface endpoints. Default: []
     - subnet_ids: (list(string), optional) Subnets for Interface/GatewayLoadBalancer endpoints. Default: []
     - route_table_ids: (list(string), optional) Route tables for Gateway endpoints. Default: []
+    - policy: (string, optional) JSON policy document attached to the endpoint (e.g. jsonencode({...})). Default: null (AWS default policy, full access).
+      NOTE: the provider treats `policy` as computed. Once a custom policy was applied, setting it back to null does NOT restore the default policy
+      (Terraform sees no change); to revert, set an explicit full-access policy (Statement with Effect = "Allow", Principal = "*", Action = "*", Resource = "*").
+      Not supported for GatewayLoadBalancer endpoints (validation rejects it).
     
     Example:
     vpc_endpoints = {
@@ -74,5 +79,21 @@ variable "vpc_endpoints" {
       contains(["Gateway", "Interface", "GatewayLoadBalancer"], config.vpc_endpoint_type)
     ])
     error_message = "vpc_endpoint_type must be one of: Gateway, Interface, GatewayLoadBalancer"
+  }
+
+  validation {
+    condition = alltrue([
+      for key, config in var.vpc_endpoints :
+      config.policy == null || can(jsondecode(config.policy))
+    ])
+    error_message = "policy must be a valid JSON document (e.g. jsonencode({...})) or null."
+  }
+
+  validation {
+    condition = alltrue([
+      for key, config in var.vpc_endpoints :
+      config.policy == null || config.vpc_endpoint_type != "GatewayLoadBalancer"
+    ])
+    error_message = "policy is not supported for GatewayLoadBalancer endpoints; leave it null."
   }
 }

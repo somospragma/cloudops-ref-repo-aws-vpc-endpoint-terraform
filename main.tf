@@ -24,6 +24,9 @@ resource "aws_vpc_endpoint" "this" {
   # Aplicar route tables solo para Gateway endpoints
   route_table_ids = each.value.vpc_endpoint_type == "Gateway" ? each.value.route_table_ids : null
 
+  # Policy opcional del endpoint; null = política por defecto de AWS (acceso total)
+  policy = each.value.policy
+
   tags = merge(
     local.common_tags,
     {
